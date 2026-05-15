@@ -1,0 +1,14 @@
+services:
+  dataspace-publisher:
+    build: .
+    container_name: dataspace_publisher
+    restart: always
+    env_file:
+      - .env
+    ports:
+      - "8013:8000"
+    volumes:
+      - dataspace_publisher_data:/data
+
+volumes:
+  dataspace_publisher_data:
